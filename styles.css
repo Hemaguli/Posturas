@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5);
+}
+
+#status {
+    text-align: center;
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.main-content {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.video-section, .robot-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+#canvas {
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.robot {
+    position: relative;
+    width: 350px;
+    height: 500px;
+    margin: 0 auto;
+}
+
+.head {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 110px;
+    background: linear-gradient(145deg, #ffd6a5, #ffb347);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.eye {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #333;
+    border-radius: 50%;
+    top: 35px;
+}
+
+.left-eye { left: 22px; }
+.right-eye { right: 22px; }
+
+.mouth {
+    position: absolute;
+    width: 35px;
+    height: 10px;
+    border: 3px solid #333;
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.neck {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 25px;
+    background: linear-gradient(145deg, #e0c4a0, #d0a070);
+    border-radius: 10px;
+}
+
+.torso {
+    position: absolute;
+    top: 135px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 160px;
+    background: linear-gradient(145deg, #4a90e2, #357abd);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.arm {
+    position: absolute;
+    top: 145px;
+    transform-origin: 20px 20px;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.left-arm { left: 40px; }
+.right-arm { right: 40px; }
+
+.upper-arm {
+    width: 32px;
+    height: 75px;
+    background: linear-gradient(145deg, #ffd6a5, #ffb347);
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.forearm {
+    width: 28px;
+    height: 70px;
+    background: linear-gradient(145deg, #ffd6a5, #ffb347);
+    border-radius: 14px;
+    margin: 5px auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hand {
+    width: 32px;
+    height: 35px;
+    background: linear-gradient(145deg, #ffd6a5, #ffb347);
+    border-radius: 50% 50% 40% 40%;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.left-arm.up {
+    transform: rotate(-165deg);
+}
+
+.right-arm.up {
+    transform: rotate(165deg);
+}
+
+.legs {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+}
+
+.leg {
+    width: 38px;
+    height: 140px;
+    background: linear-gradient(145deg, #4a90e2, #357abd);
+    border-radius: 19px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#prediction {
+    margin-top: 30px;
+    font-size: 1.6em;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    min-height: 55px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+}
